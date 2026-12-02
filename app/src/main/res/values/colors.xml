@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF121212</color>
+    <color name="card">#FF1E1E1E</color>
+    <color name="text">#FFEDEDED</color>
+    <color name="sub">#FF9E9E9E</color>
+    <color name="accent">#FFFFB74D</color>
+    <color name="btn">#FF2C2C2C</color>
+    <color name="btn_on">#FFFFB74D</color>
+    <color name="btn_off">#FF37474F</color>
+    <color name="warm">#FFE65100</color>
+    <color name="cool">#FF4FC3F7</color>
+</resources>

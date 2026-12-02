@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Light</string>
+    <string name="custom_codes">リモコンコードの手動設定</string>
+</resources>

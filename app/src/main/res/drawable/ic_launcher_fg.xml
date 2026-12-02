@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 天井の照明 -->
+    <path android:fillColor="#FFFFB74D"
+        android:pathData="M30,44 L78,44 Q78,56 54,56 Q30,56 30,44 Z" />
+    <path android:fillColor="#FFECEFF1" android:pathData="M50,36 L58,36 L58,44 L50,44 Z" />
+    <!-- 光 -->
+    <path android:fillColor="#88FFE0B2"
+        android:pathData="M34,58 L74,58 L86,80 L22,80 Z" />
+</vector>

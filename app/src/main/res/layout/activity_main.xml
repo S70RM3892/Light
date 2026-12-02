@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/sub"
+            android:textSize="13sp" />
+
+        <!-- 機種 -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="照明の機種" />
+            <Spinner
+                android:id="@+id/brand"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:popupBackground="@color/card" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="チャンネル"
+                    android:textColor="@color/text" />
+                <RadioGroup
+                    android:id="@+id/channel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="horizontal">
+                    <RadioButton android:id="@+id/ch1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/text" />
+                    <RadioButton android:id="@+id/ch2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" android:textColor="@color/text" />
+                    <RadioButton android:id="@+id/ch3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3" android:textColor="@color/text" />
+                </RadioGroup>
+            </LinearLayout>
+            <TextView
+                android:id="@+id/brandNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/sub"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- リモコン -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="リモコン" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/btnOn" style="@style/Key" android:text="全灯" />
+                <Button android:id="@+id/btnNight" style="@style/Key" android:text="常夜灯" />
+                <Button android:id="@+id/btnOff" style="@style/Key" android:text="消灯" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/btnDim" style="@style/Key" android:text="暗く －" />
+                <Button android:id="@+id/btnBright" style="@style/Key" android:text="明るく ＋" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/btnWarm" style="@style/Key" android:text="電球色へ" android:textColor="#FFFFB74D" />
+                <Button android:id="@+id/btnCool" style="@style/Key" android:text="昼光色へ" android:textColor="@color/cool" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- シーン -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="シーン" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/sceneStudy" style="@style/SmallKey" android:text="勉強（最大・昼光色）" />
+                <Button android:id="@+id/sceneEvening" style="@style/SmallKey" android:text="就寝前（暗め・電球色）" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="寝る1〜2時間前は「就寝前」に切り替える。明るい白い光は夜のメラトニン分泌を抑えて寝つきを悪くする。"
+                android:textColor="@color/sub"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- おやすみタイマー -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="おやすみタイマー（消灯）" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/sleep15" style="@style/SmallKey" android:text="15分" />
+                <Button android:id="@+id/sleep30" style="@style/SmallKey" android:text="30分" />
+                <Button android:id="@+id/sleep60" style="@style/SmallKey" android:text="60分" />
+                <Button android:id="@+id/sleepCancel" style="@style/SmallKey" android:text="取消" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/sleepStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text" />
+        </LinearLayout>
+
+        <!-- 光目覚まし -->
+        <LinearLayout style="@style/Card">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+                <TextView
+                    style="@style/CardTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="光目覚まし（起床時に自動点灯）" />
+                <Switch
+                    android:id="@+id/wakeSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+                <Button
+                    android:id="@+id/wakeTime"
+                    style="@style/Key"
+                    android:layout_weight="1"
+                    android:textSize="28sp" />
+                <Spinner
+                    android:id="@+id/wakeRamp"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:popupBackground="@color/card" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/wakeDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+            <TextView
+                android:id="@+id/wakeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="設定時刻の◯分前に最小・電球色で点け、少しずつ明るく白くして、起床時刻に全灯・昼光色にする。"
+                android:textColor="@color/sub"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/openCustom"
+            style="@style/SmallKey"
+            android:layout_width="match_parent"
+            android:layout_weight="0"
+            android:text="リモコンコードを手動設定する" />
+
+    </LinearLayout>
+</ScrollView>
