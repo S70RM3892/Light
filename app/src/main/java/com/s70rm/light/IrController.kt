@@ -11,6 +11,17 @@ class IrController(context: Context) {
 
     val hasEmitter: Boolean get() = ir?.hasIrEmitter() == true
 
+    /** 端末が対応している搬送波周波数（診断用） */
+    fun carrierInfo(): String = runCatching {
+        ir?.carrierFrequencies?.joinToString(", ") { "${it.minFrequency / 1000}〜${it.maxFrequency / 1000}kHz" }
+    }.getOrNull()?.ifEmpty { null } ?: "不明"
+
+    /** プリセットの指定チャンネルのコードを直接送る（チャンネル探索用。手動設定は無視） */
+    fun sendPreset(b: LightButton, ch: Int): String? {
+        val spec = Brands.byId(prefs.brandId)?.code(b, ch) ?: return "この機種のCH$ch「${b.label}」はない"
+        return transmit(spec, b.label)
+    }
+
     /** 今の設定でそのボタンに割り当たっているコード（なければ null） */
     fun codeFor(b: LightButton): String? {
         val custom = prefs.customCode(b)
@@ -36,10 +47,15 @@ class IrController(context: Context) {
         val manager = ir ?: return "このスマホには赤外線送信機がない"
         if (!manager.hasIrEmitter()) return "このスマホには赤外線送信機がない"
         val spec = codeFor(b) ?: return "「${b.label}」のコードが未設定"
+        return transmit(spec, b.label, times)
+    }
+
+    private fun transmit(spec: String, label: String, times: Int = 1): String? {
+        val manager = ir ?: return "このスマホには赤外線送信機がない"
         val signal = try {
             IrCodec.parse(spec)
         } catch (e: Exception) {
-            return "コードが読めない（${b.label}）: ${e.message}"
+            return "コードが読めない（$label）: ${e.message}"
         }
         return try {
             repeat(times) { i ->

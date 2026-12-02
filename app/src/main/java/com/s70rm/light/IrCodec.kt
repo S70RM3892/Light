@@ -24,7 +24,8 @@ object IrCodec {
 
     // AEHA: T ≒ 425µs (350–500µs), リーダー 8T/4T, 0 = 1T/1T, 1 = 1T/3T, ストップ 1T, トレーラー ≥ 8ms
     // （パナソニック純正リモコンはフレーム間を約75ms空けて2回送るので、それに合わせる）
-    private const val AEHA_T = 425
+    // 規格の代表値は425µsだが、パナソニック純正リモコンの実測は435〜450µs（Flipper-IRDB HK9494, mamezou HK9493）なので寄せる
+    private const val AEHA_T = 440
     private const val AEHA_GAP_US = 75_000
 
     private const val CARRIER = 38_000

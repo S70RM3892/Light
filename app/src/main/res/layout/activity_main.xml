@@ -53,6 +53,12 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/sub"
                 android:textSize="12sp" />
+            <Button
+                android:id="@+id/scanChannel"
+                style="@style/SmallKey"
+                android:layout_width="match_parent"
+                android:layout_weight="0"
+                android:text="反応しないとき: チャンネル探索" />
         </LinearLayout>
 
         <!-- リモコン -->
@@ -71,6 +77,13 @@
                 <Button android:id="@+id/btnWarm" style="@style/Key" android:text="電球色へ" android:textColor="#FFFFB74D" />
                 <Button android:id="@+id/btnCool" style="@style/Key" android:text="昼光色へ" android:textColor="@color/cool" />
             </LinearLayout>
+            <TextView
+                android:id="@+id/lastSend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/sub"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <!-- シーン -->

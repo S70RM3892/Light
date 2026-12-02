@@ -40,6 +40,7 @@ class MainActivity : Activity() {
     private lateinit var wakeStatus: TextView
     private lateinit var wakeTime: Button
     private lateinit var brandNote: TextView
+    private lateinit var lastSend: TextView
 
     private val rampChoices = intArrayOf(15, 20, 30, 45, 60)
 
@@ -61,6 +62,8 @@ class MainActivity : Activity() {
         wakeStatus = findViewById(R.id.wakeStatus)
         wakeTime = findViewById(R.id.wakeTime)
         brandNote = findViewById(R.id.brandNote)
+        lastSend = findViewById(R.id.lastSend)
+        findViewById<Button>(R.id.scanChannel).setOnClickListener { scanChannels() }
 
         setupBrand()
         setupRemote()
@@ -91,7 +94,10 @@ class MainActivity : Activity() {
 
     private fun refreshAll() {
         status.text = buildString {
-            append(if (ir.hasEmitter) "赤外線送信機: あり" else "⚠ このスマホには赤外線送信機がない（送信できない）")
+            append(
+                if (ir.hasEmitter) "赤外線送信機: あり（対応周波数 ${ir.carrierInfo()}）"
+                else "⚠ このスマホには赤外線送信機がない（送信できない）"
+            )
             if (!Scheduler.canExact(this@MainActivity)) append("\n⚠ 正確なアラームが許可されていない（タイマーが数分ずれる可能性）")
         }
         refreshButtons()
@@ -158,13 +164,13 @@ class MainActivity : Activity() {
         for ((b, id) in map) {
             val v = findViewById<Button>(id)
             buttonViews[b] = v
-            v.setOnClickListener { send { ir.send(b) } }
+            v.setOnClickListener { send(b.label) { ir.send(b) } }
             if (b == LightButton.BRIGHTER || b == LightButton.DIMMER ||
                 b == LightButton.WARMER || b == LightButton.COOLER
             ) {
                 // 長押しで端まで一気に
                 v.setOnLongClickListener {
-                    send { ir.send(b, IrController.FULL_SWING) }
+                    send(b.label) { ir.send(b, IrController.FULL_SWING) }
                     toast("「${b.label}」を最大まで")
                     true
                 }
@@ -175,10 +181,10 @@ class MainActivity : Activity() {
     private fun setupScenes() {
         val full = IrController.FULL_SWING
         findViewById<Button>(R.id.sceneStudy).setOnClickListener {
-            send { ir.sendSequence(*ir.fullBrightSteps(), LightButton.COOLER to full) }
+            send("勉強シーン") { ir.sendSequence(*ir.fullBrightSteps(), LightButton.COOLER to full) }
         }
         findViewById<Button>(R.id.sceneEvening).setOnClickListener {
-            send {
+            send("就寝前シーン") {
                 ir.sendSequence(
                     *ir.fullBrightSteps(),
                     LightButton.WARMER to full,
@@ -188,10 +194,44 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun send(action: () -> String?) {
+    private fun send(label: String, action: () -> String?) {
         io.execute {
             val err = action()
-            if (err != null) main.post { toast(err) }
+            main.post {
+                val t = SimpleDateFormat("HH:mm:ss", Locale.JAPAN).format(Date())
+                lastSend.text = if (err == null) "$t 「$label」を送信した（CH${prefs.channel}）" else "$t ⚠ $err"
+                if (err != null) toast(err)
+            }
+        }
+    }
+
+    /**
+     * 点灯中に押す。CH1→CH2→CH3 の順に4秒おきに「消灯」を送る。
+     * 消えた瞬間に表示されているチャンネルが正解。
+     */
+    private fun scanChannels() {
+        val brand = Brands.byId(prefs.brandId)
+        if (brand == null || brand.code(LightButton.OFF, 1) == null) {
+            toast("この機種はプリセットの消灯コードがないので探索できない")
+            return
+        }
+        val chGroup = findViewById<RadioGroup>(R.id.channel)
+        toast("照明を点けた状態で、スマホ上端を照明に向けたまま待て")
+        io.execute {
+            Thread.sleep(2500)
+            for (ch in 1..brand.channels) {
+                val err = ir.sendPreset(LightButton.OFF, ch)
+                main.post {
+                    lastSend.text = if (err == null) "探索中: CH$ch に消灯を送信 → 消えたら CH$ch が正解" else "⚠ $err"
+                    if (err == null) toast("CH$ch に消灯を送信") else toast(err)
+                }
+                if (err != null) return@execute
+                Thread.sleep(4000)
+            }
+            main.post {
+                lastSend.text = "探索終了。消えたときのチャンネルを上で選べ。どれでも消えなければ距離・向き・送信機を疑え"
+                chGroup.requestFocus()
+            }
         }
     }
 
